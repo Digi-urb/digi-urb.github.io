@@ -31,17 +31,7 @@ jobs:
           git rm -rqf atlas-publico
           git add -f -- .
           git ls-tree -r "$SOURCE:site" > "$RUNNER_TEMP/origem"
-          git ls-tree -r "$(git write-tree)" | grep -v 
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Digi.Urb v132 — atlas público da organização"
-      - name: Publicar na branch principal
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh auth setup-git
-          git push origin HEAD:main
-\t.github/' > "$RUNNER_TEMP/destino"
+          git ls-tree -r "$(git write-tree)" | grep -v $'\t[.]github/' > "$RUNNER_TEMP/destino"
           diff -q "$RUNNER_TEMP/origem" "$RUNNER_TEMP/destino"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
